@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Create Booking API Tests', () => {
     const BASE_URL = 'https://restful-booker.herokuapp.com';
 
-    test('Create booking Api',{tag:'@sanity'}, async ({ request }) => {
+    test('Create booking Api', { tag: '@sanity' }, async ({ request }) => {
         const requestData = {
             "firstname": "Jim",
             "lastname": "Brown",
@@ -21,12 +21,13 @@ test.describe('Create Booking API Tests', () => {
         expect(response.statusText()).toBe("OK");
         const responseBody = await response.json();
         console.log(responseBody);
+        console.log(responseBody);
         expect(responseBody).toHaveProperty('bookingid');
         expect(responseBody).toHaveProperty('booking');
         expect(requestData.firstname).toBe(responseBody.booking.firstname);
-        console.log("Booking ID is:",responseBody.bookingid);
+        console.log("Booking ID is:", responseBody.bookingid);
          console.log("Booking ID is:",responseBody.bookingid);
-        
+
 
     })
 })
