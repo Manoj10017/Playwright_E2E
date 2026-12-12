@@ -15,6 +15,7 @@ test.describe('Create Booking API Tests', () => {
             },
             "additionalneeds": "Breakfast"
         }
+        console.log("Request is sent");
 
         const response = await request.post(`${BASE_URL}/booking`, { data: requestData });
         expect(response.status()).toBe(200);
