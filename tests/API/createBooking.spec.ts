@@ -24,7 +24,7 @@ test.describe('Create Booking API Tests', () => {
         expect(responseBody).toHaveProperty('bookingid');
         expect(responseBody).toHaveProperty('booking');
         expect(requestData.firstname).toBe(responseBody.booking.firstname);
-        console.log("Booking ID not :",responseBody.bookingid);
+        console.log("Booking ID not is changedgit :",responseBody.bookingid);
 
     })
 })
