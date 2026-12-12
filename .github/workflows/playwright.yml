@@ -1,0 +1,57 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test suite to run
+        required: true
+        default: sanity
+        type: choice
+        options:
+          - all
+          - smoke
+          - sanity
+          - regression
+      browser:
+        description: Browser to run tests in
+        required: true
+        default: chromium
+        type: choice
+        options:
+          - all
+          - chromium
+          - firefox
+          - webkit
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ github.event_name == 'workflow_dispatch' && inputs.suite != 'all' && fromJSON(format('["{0}"]', inputs.suite)) || fromJSON('["smoke","sanity","regression"]') }}
+        browser: ${{ github.event_name == 'workflow_dispatch' && inputs.browser != 'all' && fromJSON(format('["{0}"]', inputs.browser)) || fromJSON('["chromium","firefox","webkit"]') }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install ${{ matrix.browser }}
+      run: npx playwright install --with-deps ${{ matrix.browser }}
+    - name: Run ${{ matrix.suite }} tests on ${{ matrix.browser }}
+      run: npm run test:${{ matrix.suite }} -- --project=${{ matrix.browser }}
+    - name: Upload Playwright report
+      uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report-${{ matrix.suite }}-${{ matrix.browser }}
+        path: playwright-report/
+        retention-days: 30

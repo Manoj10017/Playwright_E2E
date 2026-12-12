@@ -1,0 +1,25 @@
+{
+  "name": "playwright_e2e",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:api": "playwright test tests/API",
+    "test:smoke": "playwright test tests/API --grep @smoke",
+    "test:sanity": "playwright test tests/API --grep @sanity",
+    "test:regression": "playwright test tests/API --grep @regression"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "dotenv": "^18.0.10",
+    "luxon": "^3.7.2"
+  }
+}
